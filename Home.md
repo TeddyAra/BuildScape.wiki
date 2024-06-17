@@ -20,13 +20,16 @@ I've also recorded the execution time, which is how long the program takes to ge
 All of the gathered information is an average of five tests.
 
 ### Charts
-![Frames chart](frames.png)
-![FPS chart](fps.png)
-![Execution chart](execution.png)
+![Execution chart](https://github.com/TeddyAra/BuildScape/blob/main/execution.png)
+
+#### Chart 1 & 2: Frames/FPS
+WAA
+
+#### Chart 3: Execution time
+WAA
 
 ### Conclusion
 This is what I got from testing with my hardware. It's nothing crazy, but definitely shows that the two implemented culling techniques have a significant impact on the performance of the program.<br>
 One thing to note is that back face culling barely has any effect on the performance on its own. If anything, it's slightly slower, though that's negligible. Yet, when put together with the internal face culling, it results in a significant boost of 5 FPS.<br>
 We can also look at the execution time, and though there is a slight difference, namely when we turn on internal face culling, the difference is very little.
 I believe it's fair to say that the culling techniques work to at least some extend. 20 FPS is nothing to gloat over, but it's definitely better than the 5 FPS we get with absolutely no culling.
-
