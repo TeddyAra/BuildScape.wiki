@@ -17,7 +17,7 @@ That means we only need to compare a voxel's position with the camera's position
 Doing it on a voxel-by-voxel basis is quite intensive though, so instead it's done on a chunk-by-chunk basis. This does mean that we're sometimes rendering triangles that camera can't see, and that we must render all triangles of the chunk we're currently in.<br>
 In the tests conducted below, it should be noted that 'no culling techniques' does not mean no performance boosts. There are multiple techniques to ensure the program runs at least a bit smoothly, most of which have to do with how voxel data is stored.
 
-## Results
+## Analysis
 ### Hardware
 - GPU: NVIDIA GeForce RTX 3060
 - CPU: AMD Ryzen 7 5800H
