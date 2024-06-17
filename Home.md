@@ -21,7 +21,7 @@ All of the gathered information is an average of five tests.
 
 ### Charts
 ![Frames chart](https://github.com/TeddyAra/BuildScape/blob/main/frames.png)
-![FPS chart](https://github.com/TeddyAra/BuildScape/blob/main/execution.png)
+![FPS chart](https://github.com/TeddyAra/BuildScape/blob/main/fps.png)
 ![Execution chart](https://github.com/TeddyAra/BuildScape/blob/main/execution.png)
 
 #### Chart 1 & 2: Frames/FPS
