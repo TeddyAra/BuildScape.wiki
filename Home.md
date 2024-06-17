@@ -11,12 +11,14 @@ The way I ignore those triangles is by having the voxels store which faces to sh
 ### Back face culling
 Back face culling is not specific to voxel renderers, but we can handle it differently. Usually, triangles are only rendered if their vertices are ordered in a clockwise fashion, but we know that a voxel only ever has three sides that a camera can see.<br>
 That means we only need to compare a voxel's position with the camera's position. If the voxel is, for example, lower than the camera's position, there's no need to draw the bottom of that voxel.<br>
-Doing it on a voxel-by-voxel basis is quite intensive though, so instead it's done on a chunk-by-chunk basis. This does mean that we're sometimes rendering triangles that camera can't see, and that we must render all triangles of the chunk we're currently in.
+Doing it on a voxel-by-voxel basis is quite intensive though, so instead it's done on a chunk-by-chunk basis. This does mean that we're sometimes rendering triangles that camera can't see, and that we must render all triangles of the chunk we're currently in.<br>
+In the tests conducted below, it should be noted that 'no culling techniques' does not mean no performance boosts. There are multiple techniques to ensure the program runs at least a bit smoothly, most of which have to do with how voxel data is stored.
 
 ## Results
 ### Hardware and OpenGL version
 - GPU: NVIDIA GeForce RTX 3060
 - CPU: AMD Ryzen 7 5800H
+- RAM: 
 - OpenGL version: 4.6.0 NVIDIA 546.80
 
 ### Testing
@@ -37,6 +39,9 @@ The execution time chart gives more context to the performance gains with the cu
 Moreover, the overall consistency in execution time across the differect culling techniques suggests that the overhead created by these techniques is manageable. This stability is important if this were to be a program useable by people.
 
 ## Conclusion
+We can conclude from the data that there is a significant boost in FPS when both culling techniques are used, all while execution time is kept to a minimum. This combination makes the program suitable for practical use, especially if more performance boosting techniques are used.<br>
+Internal face culling proved to be detrimental for the performance of the program, boosting it majorly by removing the need to render hidden triangles. While back face culling seems to not have much impact on its own, it shows a significant difference in FPS when paired with internal face culling.<br>
+As for execution time, the fact that it mostly stayed the same regardless of which rendering techniques were used promises good results if I were to work on this further. 
 
 ## Sources
 The Cherno. (2017, September 17). Welcome to OpenGL [Video]. YouTube. https://www.youtube.com/watch?v=W3gAzLwfIP0<br>
