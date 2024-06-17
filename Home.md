@@ -20,9 +20,9 @@ Doing it on a voxel-by-voxel basis is quite intensive though, so instead it's do
 - OpenGL version: 4.6.0 NVIDIA 546.80
 
 ### Testing
-The way these tests were done is by having the program move over the generated voxels for a given amount of time. During this time, the amount of frames is being counted, and the FPS is being added up. Then, at the end, the FPS is divided by the amount of frames.<br>
-I've also recorded the execution time, which is how long the program takes to get from the start of main to the game loop, in seconds.<br>
-All of the gathered information is an average of five tests.
+The way these tests were done is by having the program move over the generated voxels for a given amount of time. During this time, the amount of frames is being counted, and the FPS is being added up. Then, at the end, the FPS is divided by the amount of frames. For accurate results, testing should be done only after the FPS has gotten to a stable point. Because of the way it's being calculated, the shown FPS starts high and needs about 15 seconds to get to its actual value.<br>
+I've also recorded the execution time, which is how long the program takes to get from the start of main to the game loop, in seconds. All of the gathered information is an average of five tests.<br>
+To make testing easier, there's a debug window. This window shows the user different keybinds, like how to reset the camera's position, lock the camera, or look at the wireframes of the voxels. It also has two buttons for enabling and disabling the two culling techniques. Additionally, it shows the current FPS.
 
 ### Charts
 ![Frames chart](https://github.com/TeddyAra/BuildScape/blob/main/frames.png)
@@ -36,6 +36,8 @@ One thing to note is that back face culling barely has any effect on the perform
 #### Chart 3: Execution time
 The execution time chart gives more context to the performance gains with the culling techniques enabled, or rather how much it slows the start of the program down. With all culling techniques, or lack thereof, the execution time is about the same, with the difference between the two extremes being 0.15 seconds. This means that enabling the culling techniques, internal face culling to be precise, has little to no impact on the execution time.
 Moreover, the overall consistency in execution time across the differect culling techniques suggests that the overhead created by these techniques is manageable. This stability is important if this were to be a program useable by people.
+
+## Conclusion
 
 ## Sources
 The Cherno. (2017, September 17). Welcome to OpenGL [Video]. YouTube. https://www.youtube.com/watch?v=W3gAzLwfIP0<br>
