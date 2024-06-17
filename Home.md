@@ -14,6 +14,11 @@ That means we only need to compare a voxel's position with the camera's position
 Doing it on a voxel-by-voxel basis is quite intensive though, so instead it's done on a chunk-by-chunk basis. This does mean that we're sometimes rendering triangles that camera can't see, and that we must render all triangles of the chunk we're currently in.
 
 ## Results
+### Hardware and OpenGL version
+- GPU: NVIDIA GeForce RTX 3060
+- CPU: AMD Ryzen 7 5800H
+- OpenGL version: 4.6.0 NVIDIA 546.80
+
 ### Testing
 The way these tests were done is by having the program move over the generated voxels for a given amount of time. During this time, the amount of frames is being counted, and the FPS is being added up. Then, at the end, the FPS is divided by the amount of frames.<br>
 I've also recorded the execution time, which is how long the program takes to get from the start of main to the game loop, in seconds.<br>
@@ -26,7 +31,7 @@ All of the gathered information is an average of five tests.
 
 #### Chart 1 & 2: Frames/FPS
 This is what I got from testing with my hardware. It's nothing crazy, but definitely shows that the two implemented culling techniques have a significant impact on the performance of the program.<br>
-One thing to note is that back face culling barely has any effect on the performance on its own. If anything, it's slightly slower, though that's negligible. Yet, when put together with the internal face culling, it results in a significant boost of 5 FPS.
+One thing to note is that back face culling barely has any effect on the performance on its own. If anything, it's slightly slower, though that's negligible. Yet, when put together with the internal face culling, it results in a significant boost of 5 FPS. This makes sense, as internal face culling greatly reduces the amount of voxels to apply backface culling to. This means that just using backface culling on its own means you have to check which faces to draw more often, even when its done on a chunk-by-chunk basis.
 
 #### Chart 3: Execution time
 We can also look at the execution time, and though there is a slight difference, namely when we turn on internal face culling, the difference is very little.
