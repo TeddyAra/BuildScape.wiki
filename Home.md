@@ -16,11 +16,13 @@ Doing it on a voxel-by-voxel basis is quite intensive though, so instead it's do
 In the tests conducted below, it should be noted that 'no culling techniques' does not mean no performance boosts. There are multiple techniques to ensure the program runs at least a bit smoothly, most of which have to do with how voxel data is stored.
 
 ## Results
-### Hardware and OpenGL version
+### Hardware
 - GPU: NVIDIA GeForce RTX 3060
 - CPU: AMD Ryzen 7 5800H
 - RAM: 16 GB
-- OpenGL version: 4.6.0 NVIDIA 546.80
+
+### OpenGL version
+- Version: 4.6.0 NVIDIA 546.80
 
 ### Testing
 The way these tests were done is by having the program move over the generated voxels for a given amount of time. During this time, the amount of frames is being counted, and the FPS is being added up. Then, at the end, the FPS is divided by the amount of frames. For accurate results, testing should be done only after the FPS has gotten to a stable point. Because of the way it's being calculated, the shown FPS starts high and needs about 15 seconds to get to its actual value.<br>
