@@ -20,6 +20,8 @@ I've also recorded the execution time, which is how long the program takes to ge
 All of the gathered information is an average of five tests.
 
 ### Charts
+![Frames chart](https://github.com/TeddyAra/BuildScape/blob/main/frames.png)
+![FPS chart](https://github.com/TeddyAra/BuildScape/blob/main/execution.png)
 ![Execution chart](https://github.com/TeddyAra/BuildScape/blob/main/execution.png)
 
 #### Chart 1 & 2: Frames/FPS
