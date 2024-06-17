@@ -34,8 +34,8 @@ This is what I got from testing with my hardware. It's nothing crazy, but defini
 One thing to note is that back face culling barely has any effect on the performance on its own. If anything, it's slightly slower, though that's negligible. Yet, when put together with the internal face culling, it results in a significant boost of 5 FPS. This makes sense, as internal face culling greatly reduces the amount of voxels to apply backface culling to. This means that just using backface culling on its own means you have to check which faces to draw more often, even when its done on a chunk-by-chunk basis.
 
 #### Chart 3: Execution time
-We can also look at the execution time, and though there is a slight difference, namely when we turn on internal face culling, the difference is very little.
-I believe it's fair to say that the culling techniques work to at least some extend. 20 FPS is nothing to gloat over, but it's definitely better than the 5 FPS we get with absolutely no culling.
+The execution time chart gives more context to the performance gains with the culling techniques enabled, or rather how much it slows the start of the program down. With all culling techniques, or lack thereof, the execution time is about the same, with the difference between the two extremes being 0.15 seconds. This means that enabling the culling techniques, internal face culling to be precise, has little to no impact on the execution time.
+Moreover, the overall consistency in execution time across the differect culling techniques suggests that the overhead created by these techniques is manageable. This stability is important if this were to be a program useable by people.
 
 ## Sources
 The Cherno. (2017, September 17). Welcome to OpenGL [Video]. YouTube. https://www.youtube.com/watch?v=W3gAzLwfIP0
