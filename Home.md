@@ -25,13 +25,14 @@ All of the gathered information is an average of five tests.
 ![Execution chart](https://github.com/TeddyAra/BuildScape/blob/main/execution.png)
 
 #### Chart 1 & 2: Frames/FPS
-WAA
+This is what I got from testing with my hardware. It's nothing crazy, but definitely shows that the two implemented culling techniques have a significant impact on the performance of the program.<br>
+One thing to note is that back face culling barely has any effect on the performance on its own. If anything, it's slightly slower, though that's negligible. Yet, when put together with the internal face culling, it results in a significant boost of 5 FPS.
 
 #### Chart 3: Execution time
-WAA
-
-### Conclusion
-This is what I got from testing with my hardware. It's nothing crazy, but definitely shows that the two implemented culling techniques have a significant impact on the performance of the program.<br>
-One thing to note is that back face culling barely has any effect on the performance on its own. If anything, it's slightly slower, though that's negligible. Yet, when put together with the internal face culling, it results in a significant boost of 5 FPS.<br>
 We can also look at the execution time, and though there is a slight difference, namely when we turn on internal face culling, the difference is very little.
 I believe it's fair to say that the culling techniques work to at least some extend. 20 FPS is nothing to gloat over, but it's definitely better than the 5 FPS we get with absolutely no culling.
+
+## Sources
+The Cherno. (2017, September 17). Welcome to OpenGL [Video]. YouTube. https://www.youtube.com/watch?v=W3gAzLwfIP0
+Learn OpenGL, extensive tutorial resource for learning Modern OpenGL. (n.d.). https://learnopengl.com/
+Vercidium. (2024, March 17). I Optimised My Game Engine Up To 12000 FPS [Video]. YouTube. https://www.youtube.com/watch?v=40JzyaOYJeY
