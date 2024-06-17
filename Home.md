@@ -18,7 +18,7 @@ In the tests conducted below, it should be noted that 'no culling techniques' do
 ### Hardware and OpenGL version
 - GPU: NVIDIA GeForce RTX 3060
 - CPU: AMD Ryzen 7 5800H
-- RAM: 
+- RAM: 16 GB
 - OpenGL version: 4.6.0 NVIDIA 546.80
 
 ### Testing
