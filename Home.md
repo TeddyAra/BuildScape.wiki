@@ -38,6 +38,6 @@ The execution time chart gives more context to the performance gains with the cu
 Moreover, the overall consistency in execution time across the differect culling techniques suggests that the overhead created by these techniques is manageable. This stability is important if this were to be a program useable by people.
 
 ## Sources
-The Cherno. (2017, September 17). Welcome to OpenGL [Video]. YouTube. https://www.youtube.com/watch?v=W3gAzLwfIP0
-Learn OpenGL, extensive tutorial resource for learning Modern OpenGL. (n.d.). https://learnopengl.com/
-Vercidium. (2024, March 17). I Optimised My Game Engine Up To 12000 FPS [Video]. YouTube. https://www.youtube.com/watch?v=40JzyaOYJeY
+The Cherno. (2017, September 17). Welcome to OpenGL [Video]. YouTube. https://www.youtube.com/watch?v=W3gAzLwfIP0<br>
+Learn OpenGL, extensive tutorial resource for learning Modern OpenGL. (n.d.). https://learnopengl.com/<br>
+Vercidium. (2024, March 17). I Optimised My Game Engine Up To 12000 FPS [Video]. YouTube. https://www.youtube.com/watch?v=40JzyaOYJeY<br>
