@@ -1,0 +1,32 @@
+# BuildScape
+## Introduction
+This is a simple voxel renderer written with C++ using OpenGL. This was a project to evaluate different culling techniques, namely internal face culling and backface culling, and how those culling techniques impact the performance of the program.<br>
+With enough time and motivation, I might turn this into something you can actually play. Before that, there are many things that need to be fixed. (Better way of drawing, shader file reading, frustum culling, draw calls for entire chunks, etc.)
+
+## Culling techniques
+### Internal face culling
+Because we're working with a voxel editor, it allows us to implement a unique culling technique, that being internal face culling. Voxels are sure to touch at some point in any voxel game, and any time this happens, there are four triangles being rendered but not being shown.<br>
+The way I ignore those triangles is by having the voxels store which faces to show and which to hide. This is decided once, at the start of the program. Then, whenever a voxel needs to be rendered, it will check which faces to render and adjust it's indices based on that data.
+
+### Back face culling
+Back face culling is not specific to voxel renderers, but we can handle it differently. Usually, triangles are only rendered if their vertices are ordered in a clockwise fashion, but we know that a voxel only ever has three sides that a camera can see.<br>
+That means we only need to compare a voxel's position with the camera's position. If the voxel is, for example, lower than the camera's position, there's no need to draw the bottom of that voxel.<br>
+Doing it on a voxel-by-voxel basis is quite intensive though, so instead it's done on a chunk-by-chunk basis. This does mean that we're sometimes rendering triangles that camera can't see, and that we must render all triangles of the chunk we're currently in.
+
+## Results
+### Testing
+The way these tests were done is by having the program move over the generated voxels for a given amount of time. During this time, the amount of frames is being counted, and the FPS is being added up. Then, at the end, the FPS is divided by the amount of frames.<br>
+I've also recorded the execution time, which is how long the program takes to get from the start of main to the game loop, in seconds.<br>
+All of the gathered information is an average of five tests.
+
+### Charts
+![Frames chart](frames.png)
+![FPS chart](fps.png)
+![Execution chart](execution.png)
+
+### Conclusion
+This is what I got from testing with my hardware. It's nothing crazy, but definitely shows that the two implemented culling techniques have a significant impact on the performance of the program.<br>
+One thing to note is that back face culling barely has any effect on the performance on its own. If anything, it's slightly slower, though that's negligible. Yet, when put together with the internal face culling, it results in a significant boost of 5 FPS.<br>
+We can also look at the execution time, and though there is a slight difference, namely when we turn on internal face culling, the difference is very little.
+I believe it's fair to say that the culling techniques work to at least some extend. 20 FPS is nothing to gloat over, but it's definitely better than the 5 FPS we get with absolutely no culling.
+
