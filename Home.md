@@ -33,8 +33,8 @@ To make testing easier, there's a debug window. This window shows the user diffe
 
 ### Charts
 #### Chart 1 & 2: Frames/FPS
-![Frames chart](https://github.com/TeddyAra/BuildScape/blob/main/frames.png)
-![FPS chart](https://github.com/TeddyAra/BuildScape/blob/main/fps.png)<br>
+![Frames chart](https://github.com/TeddyAra/BuildScape/blob/temp-work/frames.png)
+![FPS chart](https://github.com/TeddyAra/BuildScape/blob/temp-work/fps.png)<br>
 This is what I got from testing with my hardware. It's nothing crazy, but definitely shows that the two implemented culling techniques have a significant impact on the performance of the program.<br>
 One thing to note is that back face culling barely has any effect on the performance on its own. If anything, it's slightly slower, though that's negligible. Yet, when put together with the internal face culling, it results in a significant boost of 5 FPS. This makes sense, as internal face culling greatly reduces the amount of voxels to apply backface culling to. This means that just using backface culling on its own means you have to check which faces to draw more often, even when its done on a chunk-by-chunk basis.
 
